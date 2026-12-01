@@ -1,0 +1,68 @@
+
+  :root{
+    --ink:#16202c; --muted:#5b6b7c; --line:#dce3ea; --bg:#f6f8fa;
+    --accent:#1f5fa8; --mark:#e53935; --ok:#1b7f4b; --warn:#9a6b00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);
+    padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header.top h1{font-size:17px;margin:0;font-weight:650}
+  header.top .meta{color:var(--muted);font-size:13px}
+  header.top audio{height:32px}
+  main{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:0 0 20px}
+  h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h3{font-size:17px;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  .lead{font-size:18px;line-height:1.55}
+  figure{margin:18px 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);background:#fbfcfd}
+  .block{display:flex;gap:14px;align-items:flex-start;margin:16px 0;padding:12px 14px;
+    background:#f9fbfd;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px}
+  .block audio{height:30px;flex:0 0 260px}
+  .block .t{font-size:14px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#f2f6fa;font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+  .vocab td:first-child{font-weight:600;white-space:nowrap}
+  .note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:14px 0}
+  .flag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#fff3d6;color:var(--warn);
+    border:1px solid #f0dca8;vertical-align:middle}
+  .flow{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+  .flow .row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbfcfd;font-size:14px;flex:1;min-width:190px}
+  .box b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+  .arrow{align-self:center;color:var(--muted);font-size:20px;padding:0 2px}
+  details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:#fbfcfd}
+  summary{cursor:pointer;font-weight:600}
+  ol.q{padding-left:22px}
+  ol.q li{margin:10px 0}
+  footer{color:var(--muted);font-size:13px;max-width:1120px;margin:0 auto;padding:0 24px 60px}
+  a{color:var(--accent)}
+  figure.diagram{padding:10px 10px 0}
+  figure.diagram svg{display:block;width:100%;height:auto}
+  .q-lead{font-weight:600;margin:6px 0 4px}
+  ul.read li{margin:6px 0}
+  .dg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#16202c}
+  .dg .h{font-size:13px;font-weight:650}
+  .dg .hc{font-size:13px;font-weight:650;text-anchor:middle}
+  .dg .sc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;fill:#5b6b7c;text-anchor:middle}
+  .dg .s{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;fill:#5b6b7c}
+  .dg .a{font-size:11.5px}
+  .dg .i{font-size:11px;font-style:italic;fill:#5b6b7c}
+  .dg .bl{font-size:12.5px;font-weight:700}
+  .dg .card{font-size:11.5px;font-weight:700;fill:#1f5fa8}
+  .dg .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px}
+  .dg .lblB{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;fill:#c2410c}
+  .dg .box{fill:#fff;stroke:#16202c;stroke-width:1.2}
+  .dg .sep{stroke:#dce3ea}
+  .dg .calc{stroke-dasharray:5 4}
+  .dg .rel{fill:none;stroke:#16202c;stroke-width:1.4}
+  .dg .x{stroke-dasharray:6 4}
+  .dg .relB{fill:none;stroke:#c2410c;stroke-width:1.5;stroke-dasharray:6 4}
+  .dg .life{stroke:#9aa7b4;stroke-dasharray:4 4}

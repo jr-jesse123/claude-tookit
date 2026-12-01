@@ -384,6 +384,23 @@
       "author": {
         "name": "jr-jesse123"
       }
+    },
+    {
+      "name": "course-builder",
+      "source": "./plugins/course-builder",
+      "description": "Builds a verified domain course about a product and its codebase for one learner: intake interview, a touchpoint dossier that works as the knowledge base on day one, a curriculum, a model chapter, then the rest without stops. Marked screenshots, SVG diagrams with one source per edge, optional local narration, a ticket index, and every claim checked against a reopened source before any audio.",
+      "category": "productivity",
+      "keywords": [
+        "learning",
+        "onboarding",
+        "domain",
+        "course",
+        "codebase"
+      ],
+      "license": "MIT",
+      "author": {
+        "name": "jr-jesse123"
+      }
     }
   ]
 }

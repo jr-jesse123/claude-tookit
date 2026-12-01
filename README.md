@@ -19,6 +19,7 @@ skills, agents, commands, hooks e MCP servers.
 /plugin install ui-evidence@jr-claude-toolkit
 /plugin install ui-verify@jr-claude-toolkit
 /plugin install review-tooling@jr-claude-toolkit
+/plugin install course-builder@jr-claude-toolkit
 ```
 
 Depois de instalado, tudo fica sob o namespace do plugin:
@@ -586,6 +587,18 @@ não foi verificado estão em [`plugins/ui-verify/README.md`](plugins/ui-verify/
 O plugin não traz código: o extrator e a view são escritos para o sistema-alvo,
 no workspace dele. O exemplo é um ponto de partida para pesquisar, não um molde.
 
+### `course-builder`
+
+| Componente | Nome | O que faz |
+| --- | --- | --- |
+| skill | `/course-builder:build` | Constrói um curso de domínio verificado sobre um produto e o seu código, para um aprendiz. Entrevista o aprendiz, mapeia os pontos de contato (código, telas, specs, tickets, ambientes) num dossiê com nível de confiança por item, desenha o currículo, produz o capítulo 1 como modelo de qualidade e depois os demais sem paradas. Cada afirmação é conferida contra a fonte reaberta antes de qualquer áudio; o que não se confirma vira pergunta aberta. Funciona no dia um, sem base de conhecimento: o dossiê faz esse papel. |
+| agent | `course-claim-verifier` | Relê um capítulo com contexto limpo, reabre a fonte de cada afirmação e aponta o que não sustenta a frase, o que não tem fonte e inferência apresentada como fato. Só lê. |
+| kit | `kit/` | Copiado para a pasta de cada curso: o builder com checagem mecânica das afirmações (trecho no código na ref publicada, nota, dossiê, captura) e fixação da data e dos commits verificados, diagramas SVG (ER, visão de serviços, sequência) com checagem de sobreposição, índice com busca, navegação, servidor local e narração local opcional (Piper no navegador). |
+| exemplo | `examples/m1/c1.chapter.mjs` | Um capítulo completo de um produto fictício, com todos os campos que o builder lê. |
+
+Extraído de um curso real de 28 capítulos. O que esse curso provou e o que foi
+acrescentado sem prova está em [`plugins/course-builder/EVOLUTION.md`](plugins/course-builder/EVOLUTION.md).
+
 ## Estrutura do repositório
 
 ```
@@ -756,6 +769,15 @@ claude-tookit/
 │       └── skills/build/
 │           ├── SKILL.md             # escopo → o que revisões pegam → canais → extrator → view → camadas → skills do sistema
 │           └── references/          # worked-example, review-ticket-template, review-gap-template
+│   └── course-builder/
+│       ├── .claude-plugin/plugin.json
+│       ├── README.md, EVOLUTION.md  # o que é, o que está provado e o que não
+│       ├── agents/                  # course-claim-verifier (contexto limpo, só lê)
+│       ├── kit/                     # builder, diagramas, navegação, servidor, narração; copiado para cada curso
+│       ├── examples/m1/             # um capítulo completo, produto fictício
+│       └── skills/build/
+│           ├── SKILL.md             # briefing → dossiê → currículo → capítulo modelo → produção sem paradas
+│           └── references/          # interviews, recon-dossier, curriculum, chapter-cycle, capture, production
 ├── scripts/validate-marketplace.mjs  # validação local e no CI
 ├── scripts/validate-diagrams.mjs     # valida os diagramas mermaid dos plugins
 └── .github/workflows/validate.yml
