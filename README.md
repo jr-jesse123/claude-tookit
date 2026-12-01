@@ -18,6 +18,7 @@ skills, agents, commands, hooks e MCP servers.
 /plugin install knowledge@jr-claude-toolkit
 /plugin install ui-evidence@jr-claude-toolkit
 /plugin install ui-verify@jr-claude-toolkit
+/plugin install review-tooling@jr-claude-toolkit
 ```
 
 Depois de instalado, tudo fica sob o namespace do plugin:
@@ -574,6 +575,17 @@ reserva (resets, apagar dados existentes) continua pedindo um sim. Detalhes,
 requisitos (Playwright MCP com `--caps devtools`, plugin `ui-evidence`) e o que
 não foi verificado estão em [`plugins/ui-verify/README.md`](plugins/ui-verify/README.md).
 
+### `review-tooling`
+
+| Componente | Nome | O que faz |
+| --- | --- | --- |
+| skill | `/review-tooling:build` | Constrói, para um sistema ou grupo de repos, ferramentas que aceleram e afinam a revisão de MRs. Levanta o histórico de revisão pela API da forja, cataloga os canais arquiteturais onde componentes se encontram (rotas, clientes HTTP, filas, GraphQL, atualizações ao vivo, telas, stores, config) com o alcance medido de cada um, guia um extrator determinístico que lê o código em qualquer ref sem compilar e desenha views base × head: contexto na base, diff por canal, perguntas por tipo de elemento tiradas de revisões passadas. Mede antes de desenhar, congela expectativas antes do código e prova que nada se perdeu a cada camada. Termina gerando as duas skills do próprio sistema. Não revisa nada. |
+| referência | `references/worked-example.md` | Um build completo (.NET com MassTransit, EventFlow e Refit, pacotes NuGet, BFFs NestJS GraphQL, UIs React/Apollo, Helm): a ordem, o que cada passo ensinou, e por stack o que ler, o que junta as duas pontas e as armadilhas que apareceram. |
+| referência | `references/review-ticket-template.md`, `review-gap-template.md` | Moldes da skill que revisa os MRs de um ticket pela view (sem postar nada) e da que transforma um erro da view numa correção medida e com regressão, mais os contratos dos dois scripts que a primeira usa. |
+
+O plugin não traz código: o extrator e a view são escritos para o sistema-alvo,
+no workspace dele. O exemplo é um ponto de partida para pesquisar, não um molde.
+
 ## Estrutura do repositório
 
 ```
@@ -739,6 +751,11 @@ claude-tookit/
 │       └── skills/ui-verify/
 │           ├── SKILL.md             # enquadrar → planejar → perguntar → estágios → veredito → fechar
 │           └── references/          # plan-format, target-profile, project-config, catalog-contract
+│   └── review-tooling/
+│       ├── .claude-plugin/plugin.json
+│       └── skills/build/
+│           ├── SKILL.md             # escopo → o que revisões pegam → canais → extrator → view → camadas → skills do sistema
+│           └── references/          # worked-example, review-ticket-template, review-gap-template
 ├── scripts/validate-marketplace.mjs  # validação local e no CI
 ├── scripts/validate-diagrams.mjs     # valida os diagramas mermaid dos plugins
 └── .github/workflows/validate.yml
