@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>TTS spike</title></head>
+<body>
+<h1>TTS spike</h1>
+<div id="log"></div>
+<script type="module">
+  import { PiperWebEngine, HuggingFaceVoiceProvider } from './piper-tts-web.js';
+
+  const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+  window.__errors = [];
+  window.addEventListener('error', (e) => window.__errors.push(String(e.message)));
+
+  try {
+    const voiceProvider = new HuggingFaceVoiceProvider();
+    const voices = await voiceProvider.list();
+    window.__ptVoices = Object.keys(voices).filter((v) => v.startsWith('pt'));
+    log('pt voices: ' + window.__ptVoices.join(', '));
+
+    const engine = new PiperWebEngine({ voiceProvider });
+
+    window.synth = async (text, voice, speaker = 0) => {
+      const t0 = Date.now();
+      const response = await engine.generate(text, voice, speaker);
+      window.__file = response.file;
+      return { type: response.file.type, size: response.file.size, ms: Date.now() - t0 };
+    };
+
+    window.download = (name) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(window.__file);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+    };
+
+    window.__ready = true;
+    log('ready');
+  } catch (err) {
+    window.__errors.push(String(err && err.stack ? err.stack : err));
+    window.__ready = false;
+    log('FAILED: ' + err);
+  }
+</script>
+</body>
+</html>

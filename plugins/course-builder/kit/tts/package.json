@@ -1,0 +1,7 @@
+{
+  "name": "course-tts",
+  "private": true,
+  "dependencies": {
+    "piper-tts-web": "^1.1.2"
+  }
+}

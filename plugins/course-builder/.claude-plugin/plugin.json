@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "course-builder",
+  "displayName": "Course Builder",
+  "description": "Builds a verified domain course about a product and its codebase for one learner: an intake interview, a touchpoint dossier (code, UI, specs, tickets, environments) that works as the knowledge base on day one, a curriculum, a model chapter reviewed by the learner, then the remaining chapters without stops. Chapters have marked screenshots, SVG diagrams with one source per edge, optional local narration and a ticket index; every claim is checked against a reopened source before any audio. Ships the skill, a clean-context claim verifier agent, the build kit and an example chapter.",
+  "version": "0.1.0",
+  "author": {
+    "name": "jr-jesse123",
+    "url": "https://github.com/jr-jesse123"
+  },
+  "repository": "https://github.com/jr-jesse123/claude-tookit",
+  "license": "MIT",
+  "keywords": ["learning", "onboarding", "domain", "course", "codebase", "verification"]
+}

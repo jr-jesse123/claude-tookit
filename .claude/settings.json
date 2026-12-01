@@ -27,6 +27,7 @@
     "mutation-testing@jr-claude-toolkit": true,
     "ui-evidence@jr-claude-toolkit": true,
     "ui-verify@jr-claude-toolkit": true,
-    "review-tooling@jr-claude-toolkit": true
+    "review-tooling@jr-claude-toolkit": true,
+    "course-builder@jr-claude-toolkit": true
   }
 }
