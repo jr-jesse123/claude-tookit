@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "review-tooling",
+  "displayName": "Review Tooling",
+  "description": "Builds merge request review tooling for a system or group of repos: surveys the review history, catalogs the architectural channels where components meet (routes, HTTP clients, queues, GraphQL, live updates, screens, stores, config), guides a deterministic extractor that reads code at any git ref without building it, designs base-vs-head views (context at base, diff per channel, per-element questions mined from past reviews), and ends by generating the system's own ticket-review and gap-fixing skills from templates. Ships the method, a worked example across .NET, NestJS GraphQL and React/Apollo, and the two templates; no code.",
+  "author": {
+    "name": "jr-jesse123",
+    "url": "https://github.com/jr-jesse123"
+  },
+  "repository": "https://github.com/jr-jesse123/claude-tookit",
+  "license": "MIT",
+  "keywords": ["review", "merge-request", "architecture", "channels", "extractor", "tree-sitter", "multi-repo"]
+}

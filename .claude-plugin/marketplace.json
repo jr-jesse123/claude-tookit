@@ -366,6 +366,24 @@
       "author": {
         "name": "jr-jesse123"
       }
+    },
+    {
+      "name": "review-tooling",
+      "source": "./plugins/review-tooling",
+      "description": "Builds merge request review tooling for a group of repos: review history survey, a catalog of architectural channels with measured reach, a deterministic extractor at any git ref, base-vs-head views with per-element questions from past reviews, and the system's own ticket-review and gap-fixing skills generated from templates. Method, worked example and templates only; no code.",
+      "category": "quality",
+      "keywords": [
+        "review",
+        "merge-request",
+        "architecture",
+        "channels",
+        "extractor",
+        "multi-repo"
+      ],
+      "license": "MIT",
+      "author": {
+        "name": "jr-jesse123"
+      }
     }
   ]
 }
