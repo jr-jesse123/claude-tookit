@@ -443,14 +443,16 @@ Decisões de desenho que valem conhecer:
 | referência | `styles/*.md` | Um arquivo por estilo (regras + exemplo antes/depois), carregado por progressive disclosure — só os estilos pedidos entram no contexto. |
 | referência | `help.md` | Catálogo de decisão do `--help`: quando cada estilo compensa, o que ele custa, e o mesmo texto renderizado nos seis. Lido só quando `--help` aparece. |
 | output style | `Visual` (ative em `/config` → *Output style*) | Registro permanente de conversa: o Claude passa a se comunicar visualmente por padrão — Mermaid/tabelas quando o conteúdo é estrutura, fluxo, estado ou comparação; prosa para o que figura não alcança (e para resposta factual simples — diagrama decorativo é proibido). Mesma disciplina dos tours do `code-review`: cada diagrama responde uma pergunta nomeada, nós ancorados em arquivos/símbolos reais. |
+| output style | `Colaboracao` | Propõe no plano o que fica em par, por contrato e em caixa-preta. A aprovação libera a execução e preserva as decisões em par para a próxima conversa. |
 
 Estilo de reescrita e output style são criaturas diferentes: os `styles/*.md`
 são regras de *reescrita sob demanda* (comparação, um texto por vez); o
-componente em `output-styles/` é system prompt — muda como o Claude *fala*,
-persistente por projeto ou usuário. Só ganha porte nativo o estilo com tese
-conversacional genuína (hoje: `visual`); os demais continuam disponíveis no
-`restyle`, e vencer comparações repetidamente é o critério para o próximo
-porte.
+componente em `output-styles/` orienta a sessão. Para usar `Colaboracao`, instale
+`/plugin install output-styler@jr-claude-toolkit`, selecione o estilo em
+`/config` → *Output style* e inicie uma tarefa em Plan Mode. Descreva só a
+funcionalidade. Ajuste a proposta se quiser, por exemplo: “quero fazer a
+concorrência em par também”. O agente aguarda sua escolha ao chegar a cada
+decisão em par que ficou aberta.
 
 Invariantes que valem conhecer: os *fatos* são congelados — restyle muda forma,
 nunca conteúdo, e cortes forçados pelo estilo viram uma linha *Omitted:* em vez
