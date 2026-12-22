@@ -1,14 +1,14 @@
 # Anthropic prompting policy
 
-Last reviewed: 2026-11-09
+Last reviewed: 2026-12-22
 
 Apply **Common** plus exactly one selected-model section. These are prompt
 adaptation deltas, not routing rules; model and effort are already chosen.
 
 Primary sources:
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 - https://platform.claude.com/docs/en/build-with-claude/effort
 
@@ -30,11 +30,20 @@ for emphasis.
 When current/external facts are required, say so explicitly and name the needed
 tool/search behavior only if the harness exposes it.
 
+### Approval boundaries for Sonnet and Opus 5.6
+
+When the user requests a plan or a decision checkpoint, name the deliverable
+and the stopping point. For example, “List the affected contracts and propose
+a rollout. Stop before editing files and wait for my approval.” In automated
+runs, expose only read-only tools during planning and require approval before
+enabling writes for the agreed scope. A prompt alone cannot enforce this.
+For implementation already authorized, preserve the existing scope and gates.
+
 ### Alias mapping
 
 - `haiku` -> Haiku 5.5
-- `sonnet` -> Sonnet 5.5
-- `opus` -> Opus 5.5
+- `sonnet` -> Sonnet 5.6
+- `opus` -> Opus 5.6
 - `fable` -> Fable 5.2
 
 Exact version IDs use the matching section when recognizable.
@@ -60,15 +69,12 @@ available oracle. Do not add "think harder" instructions. If the task needs
 nuanced judgment or a weak oracle, that is a routing concern, not a prompting
 fix.
 
-## Sonnet 5.5
+## Sonnet 5.6
 
 Source:
-https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
+https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
 
 ### Initiative and completion
-
-**Provider guidance.** On long agentic work, especially at lower effort, Sonnet
-5.5 may stop and check in before the task is complete.
 
 When the task is meant to be autonomous and reversible, add a concise completion
 boundary such as:
@@ -77,7 +83,7 @@ boundary such as:
 - ask only when missing information would materially change the result or make
   an action unsafe.
 
-Do not add this to ordinary conversational or advisory prompts.
+Omit these instructions during planning, at approval gates and in advisory prompts.
 
 ### Scope control
 
@@ -115,21 +121,20 @@ eval-driven. `prepare-prompt` must not change the selected effort.
 
 ### Per-message effort and cache
 
-Sonnet 5.5 supports per-message effort (beta) through `output_config`, which
-preserves the prompt cache when adaptive thinking is used. With
-`between_tools`, changing effort mid-conversation is not supported.
+Use the supported per-message effort beta for changes during a session.
+Thinking stays enabled at every effort level.
 
 This is an execution note; do not insert API parameter instructions into a
 normal Claude Code task prompt.
 
-## Opus 5.5
+## Opus 5.6
 
 Source:
-https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
 
 ### Let effort control thinking
 
-Opus 5.5 uses effort as the primary quality/latency/cost control. Do not add
+Opus 5.6 uses effort as the primary quality/latency/cost control. Do not add
 prompt text telling it to think less or think longer to compensate for model
 settings. Keep the task prompt about the work.
 
@@ -163,7 +168,7 @@ repeated reminders to continue; one crisp completion contract is preferable.
 
 ### Per-message effort and cache
 
-Opus 5.5 supports per-message effort via `output_config` while preserving prompt
+Opus 5.6 supports per-message effort via `output_config` while preserving prompt
 cache. Keep this as harness/API configuration, not task prose.
 
 ## Fable 5.2
