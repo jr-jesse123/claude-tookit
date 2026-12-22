@@ -83,3 +83,26 @@ candidate has clean entries for the category wins over one with none.
 Revise the provider policies' routing tables when a category accumulates
 entries pointing the same way. One surprising task is noise; five in a
 category are not.
+
+## Paired routing trials
+
+Freeze the commit, task prompt, acceptance checks, tool permissions, time
+limit and cache conditions. Run each candidate in a clean checkout and fresh
+session. Alternate order across at least three paired runs per case. Keep
+the answer key outside the prompt.
+
+| Case | Candidates | Acceptance check |
+| --- | --- | --- |
+| Map interface implementations | Haiku 5.5 low / medium | Exact match against a reviewed inventory |
+| Implement an endpoint | Sonnet 5.6 medium / high | Contract tests and existing suite pass |
+| Review a seeded regression | Sonnet 5.6 medium / high | Locate the defect and reproduce it without spurious blockers |
+| Repair a failing shell workflow | Sonnet 5.5 / 5.6 medium where available | Fresh checkout completes the original command without weakening checks |
+| Diagnose a duplicate delivery | Opus 5.6 high / xhigh | Reproduce the race and verify a single durable effect |
+| Review an idempotency design | Opus 5.6 xhigh / Fable 5.2 high | Independent reviewer checks the same hidden failure cases |
+
+Log each run with the existing schema. Include commit, case, trial number,
+resolved model ID, cache state, acceptance and billed cost in `note`. Count
+all attempts, retries and reviews once. Divide total spend by accepted results
+per candidate and case. Report zero successes as a failed route and missing
+billing data as unknown. Compare acceptance rate, rework and latency alongside
+cost. Apply the existing thresholds before changing defaults.

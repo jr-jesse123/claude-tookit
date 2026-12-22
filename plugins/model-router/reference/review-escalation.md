@@ -172,12 +172,9 @@ explicitly creates a separate remediation part.
 
 ### Anthropic
 
-Anthropic's Advisor Tool can pair Opus 5.5 with Fable 5.1 (and other compatible
-peer/higher models). This makes Fable a valid **same-provider model-diversity**
-option even though it is not a normal capability rung in the routing ladder.
-
-Do not interpret this as "Fable is above Opus". In review/advisor use, the value
-can be perspective diversity.
+Consider Fable 5.2 for a fresh second opinion on Opus 5.6 work only when
+the comparison is justified under the [Anthropic policy](policies/anthropic.md).
+Check the current compatibility matrix before proposing an Advisor Tool pair.
 
 Advisor Tool receives the executor transcript, so it is appropriate for
 **in-flight advice**, not for the fresh-context guarantee in R1–R4. For
